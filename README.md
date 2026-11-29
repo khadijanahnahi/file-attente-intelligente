@@ -39,17 +39,34 @@ Citoyen, agent d'accueil, agent de guichet, responsable, administrateur.
 - **Sécurité :** Spring Security, JWT, BCrypt
 - **Déploiement :** Docker, Docker Compose
 
-## Démarrer le backend en local
+## Démarrer avec Docker
 
-Le secret JWT doit être fourni par l'environnement et contenir au moins 32 caractères. Exemple PowerShell (secret de développement uniquement) :
+Prérequis : Docker Desktop avec le moteur Linux et Docker Compose. Depuis la racine :
 
 ```powershell
-$env:FILES_JWT_SECRET = "secret-de-developpement-a-remplacer-123456"
-$env:DB_PASSWORD = "*****"
-docker compose up -d db
-cd backend    //$env:Path += ";C:\tools\apache-maven-3.9.9\bin"//
-mvn spring-boot:run
+docker compose up -d --build
 ```
 
-Le schéma et les comptes de démonstration sont initialisés par `database/schema.sql`. Ne réutilisez pas ces comptes ni les valeurs de développement en production. Pour le déploiement, configurez aussi `CORS_ALLOWED_ORIGINS` et `WEBSOCKET_ALLOWED_ORIGINS` avec les origines exactes du frontend.
+Le frontend est accessible sur <http://localhost>, le backend sur <http://localhost:8080> et PostgreSQL sur le port `5432`. Le schéma et les comptes de démonstration sont initialisés automatiquement dans une nouvelle base ; le service `migrate` met aussi à niveau les colonnes d'état d'une base déjà créée. Les données persistent dans le volume `pgdata`.
+
+Identifiants locaux de démonstration :
+
+| Rôle | Identifiant | Mot de passe |
+|---|---|---|
+| Administrateur | `admin` | `admin123` |
+| Agent de guichet | `guichet1` | `guichet123` |
+
+Pour vérifier l'application après le démarrage :
+
+```powershell
+python scripts/smoke_test.py
+```
+
+Le test crée un ticket, ouvre le guichet 1, appelle le ticket et commence son traitement. Les identifiants et secrets fournis par défaut sont réservés au développement local. Avant tout déploiement, définissez `DB_PASSWORD` et `FILES_JWT_SECRET` avec des valeurs fortes et configurez `CORS_ALLOWED_ORIGINS` et `WEBSOCKET_ALLOWED_ORIGINS` avec les origines exactes du frontend.
+
+Pour arrêter les conteneurs sans supprimer les données :
+
+```powershell
+docker compose down
+```
 

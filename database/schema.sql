@@ -82,7 +82,7 @@ CREATE TABLE ticket (
                     CHECK (priorite IN ('NORMALE', 'PRIORITAIRE', 'URGENTE')),
     motif_priorite  VARCHAR(30)
                     CHECK (motif_priorite IN ('PERSONNE_AGEE', 'HANDICAP', 'FEMME_ENCEINTE')),
-    etat            VARCHAR(12) NOT NULL DEFAULT 'CREE'
+    etat            VARCHAR(15) NOT NULL DEFAULT 'CREE'
                     CHECK (etat IN ('CREE', 'EN_ATTENTE', 'APPELE', 'EN_TRAITEMENT',
                                     'TERMINE', 'ABSENT', 'ANNULE')),
     citoyen_id      BIGINT NOT NULL REFERENCES citoyen(id),
@@ -155,8 +155,8 @@ CREATE TABLE journal_commande (
                  CHECK (type IN ('APPELER', 'ANNULER_TICKET', 'TRANSFERER')),
     agent_id     BIGINT NOT NULL REFERENCES agent(id),
     ticket_id    BIGINT NOT NULL REFERENCES ticket(id),
-    etat_avant   VARCHAR(12),
-    etat_apres   VARCHAR(12),
+    etat_avant   VARCHAR(15),
+    etat_apres   VARCHAR(15),
     annulee      BOOLEAN   NOT NULL DEFAULT FALSE,
     date_action  TIMESTAMP NOT NULL DEFAULT now()
 );
