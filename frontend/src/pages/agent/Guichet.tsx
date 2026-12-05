@@ -11,8 +11,6 @@ import { btnDanger, btnGrand, btnPrincipal, btnSecondaire, carte, EnteteEspace, 
 
 /**
  * Poste de l'agent de guichet (CU2). Le guichet est celui de l'agent connecté (déduit du jeton).
- * Le backend n'a pas de GET « mon guichet » : on essaie /api/guichet/moi (à ajouter, voir README) et,
- * à défaut, on reprend le dernier état connu renvoyé par ouvrir / pause / fermer.
  */
 const cleGuichet = (agentId: number) => `guichet.${agentId}`;
 

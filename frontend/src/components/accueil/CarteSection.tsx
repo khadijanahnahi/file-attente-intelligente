@@ -5,7 +5,7 @@ import type { ServiceView } from '../../api/types';
 import CarteDesServices from './CarteDesServices';
 import { annoncerChoix, ecouterChoix } from './evenementsService';
 
-/** Section décorative : la carte en points. Choisir une pastille sélectionne la démarche dans la liste plus haut. */
+/** Carte OpenStreetMap ; choisir un service dans son popup sélectionne aussi la démarche dans la liste. */
 export default function CarteSection() {
   const { t } = useTranslation();
   const [services, setServices] = useState<ServiceView[]>([]);
@@ -41,7 +41,7 @@ export default function CarteSection() {
             {t('landing.carte.legende')}
           </p>
         </div>
-        <CarteDesServices services={services} choisiId={choisiId} surChoisir={choisir} className="lp-rv" />
+        <CarteDesServices services={services} surChoisir={choisir} className="lp-rv" />
       </div>
     </section>
   );

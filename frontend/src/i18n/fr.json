@@ -327,9 +327,9 @@
       "q4r": "Non. Si vous avez déjà un ticket actif pour cette démarche, vous retrouvez celui-ci."
     },
     "carte": {
-      "titre": "Une carte pour s'y retrouver",
-      "texte": "Chaque pastille est une démarche. Touchez-en une : elle est choisie dans la liste, prête pour votre ticket.",
-      "legende": "Une pastille grise correspond à une démarche fermée."
+      "titre": "Nous trouver à Rabat",
+      "texte": "Emplacement fictif pour la démonstration du projet. Touchez le marqueur pour choisir une démarche.",
+      "legende": "Emplacement de démonstration · Rabat, Maroc."
     },
     "gens": {
       "a": {

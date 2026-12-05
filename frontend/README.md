@@ -1,6 +1,6 @@
 # Frontend : file d'attente intelligente
 
-React 19 + Vite + TypeScript + Tailwind CSS 4, interface en français et en arabe (RTL automatique).
+React 19 + Vite + TypeScript + Tailwind CSS 4 + Leaflet/OpenStreetMap, interface en français et en arabe (RTL automatique).
 
 ## Lancer
 
@@ -15,6 +15,10 @@ Le backend Spring Boot doit tourner sur le port 8080. Vite redirige `/api` et `/
 
 Autres commandes : `npm run typecheck`, `npm run build`.
 
+## Carte
+
+La section d'accueil utilise Leaflet avec les tuiles OpenStreetMap. Elle affiche pour l'instant un emplacement fictif à Rabat (34.0209, -6.8416). Les coordonnées se trouvent dans `src/components/accueil/CarteDesServices.tsx` et devront être remplacées par l'adresse réelle du bureau.
+
 ## Écrans et routes
 
 | Route | Rôle | Page | API utilisée |
@@ -23,9 +27,9 @@ Autres commandes : `npm run typecheck`, `npm run build`.
 | `/ticket/:id` | public | `pages/citoyen/MonTicket` | `GET /api/tickets/{id}` + `/topic/ticket/{id}` |
 | `/ecran` | public (TV de la salle) | `pages/Ecran` | `/topic/ecran`, `GET /api/services` |
 | `/connexion` | public | `pages/Login` | `POST /api/auth/login` |
-| `/agent/guichet` | GUICHET, ADMIN | `pages/agent/Guichet` | `/api/guichet/*` |
-| `/agent/accueil` | ACCUEIL, ADMIN | `pages/agent/Accueil` | `POST /api/accueil/tickets` |
-| `/agent/tableau` | RESPONSABLE, ADMIN | `pages/agent/Tableau` + `components/ServicesConfig` | `/api/dashboard/*`, `/api/config/services/*`, `/topic/dashboard` |
+| `/agent/guichet` | GUICHET | `pages/agent/Guichet` | `/api/guichet/*` |
+| `/agent/accueil` | ACCUEIL | `pages/agent/Accueil` | `POST /api/accueil/tickets` |
+| `/agent/tableau` | RESPONSABLE | `pages/agent/Tableau` + `components/ServicesConfig` | `/api/dashboard/*`, `/api/config/services/*`, `/topic/dashboard` |
 | `/agent/admin` | ADMIN | `pages/agent/Admin` | `/api/admin/*` |
 
 Les règles d'accès reprennent `SecurityConfig` (`auth/RequireRole.tsx`). Le jeton JWT est gardé dans
@@ -50,14 +54,9 @@ src/
 
 ## Points d'attention côté backend
 
-1. **Pas de `GET /api/guichet/moi`.** L'agent de guichet ne peut pas relire l'état de son guichet au chargement.
-   L'interface essaie cette route et, à défaut, reprend le dernier état renvoyé par ouvrir/pause/fermer.
-   Ajout conseillé : dans `AgentController`,
-   `@GetMapping("/moi") public GuichetView moi(@AuthenticationPrincipal AgentPrincipal a) { return GuichetView.de(guichet.guichetDe(a.id())); }`
-   (rendre `guichetDe` public dans `GuichetService`, avec `@Transactional(readOnly = true)`).
-2. **Annulation par le citoyen.** `POST /api/tickets/*/annuler` reste réservé aux agents. Le citoyen utilise
+1. **Annulation par le citoyen.** `POST /api/tickets/*/annuler` reste réservé aux agents. Le citoyen utilise
    `POST /api/tickets/{id}/annuler-citoyen` avec `{ "contact": "téléphone ou e-mail donné à la prise du ticket" }` :
    le backend vérifie que le contact correspond au ticket (voir `TicketService.annulerParCitoyen`).
-3. **Écran de la salle.** Aucune route ne liste les tickets déjà appelés : l'écran garde ses derniers appels en mémoire
+2. **Écran de la salle.** Aucune route ne liste les tickets déjà appelés : l'écran garde ses derniers appels en mémoire
    (localStorage) à partir de `/topic/ecran`.
-4. `POST /api/accueil/tickets` ne permet pas d'envoyer `URGENTE` depuis le formulaire (priorités normale/prioritaire).
+3. `POST /api/accueil/tickets` ne permet pas d'envoyer `URGENTE` depuis le formulaire (priorités normale/prioritaire).

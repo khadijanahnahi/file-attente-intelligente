@@ -10,7 +10,7 @@ export const connexion = (login: string, motDePasse: string) =>
   http.post<LoginResponse>('/api/auth/login', { login, motDePasse });
 
 // --- Agent de guichet (le guichet est déduit du jeton) ---
-export const monGuichet = () => http.get<GuichetView>('/api/guichet/moi', true); // à ajouter côté backend (voir README)
+export const monGuichet = () => http.get<GuichetView>('/api/guichet/moi', true);
 export const ouvrirGuichet = () => http.post<GuichetView>('/api/guichet/ouvrir');
 export const pauseGuichet = () => http.post<GuichetView>('/api/guichet/pause');
 export const fermerGuichet = () => http.post<GuichetView>('/api/guichet/fermer');
