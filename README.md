@@ -34,37 +34,53 @@ Citoyen, agent d'accueil, agent de guichet, responsable, administrateur.
 
 - **Backend :** Spring Boot (Java)
 - **Frontend :** React, Vite, Tailwind CSS
-- **Base de données :** PostgreSQL
+- **Base de données :** Oracle Database (19c ou plus)
 - **Temps réel :** WebSocket (STOMP)
 - **Sécurité :** Spring Security, JWT, BCrypt
 - **Déploiement :** Docker, Docker Compose
 
+## Préparer Oracle
+
+Oracle est une base externe au projet Docker Compose. Créez une PDB et exécutez les scripts depuis un client Oracle :
+
+1. Connectez-vous avec un compte administrateur à la PDB et exécutez `database/oracle/01_utilisateur.sql` après avoir remplacé le mot de passe d’exemple.
+2. Connectez-vous comme `files_attente`, puis exécutez `database/oracle/schema.sql`.
+3. En développement uniquement, exécutez `database/oracle/donnees_demo.sql` pour charger les services et comptes de démonstration.
+
+Si la base a déjà été créée avec l’ancien schéma, exécutez `database/oracle/migrate_etat_length.sql` comme `files_attente` avant de redémarrer le backend. Ne relancez pas `schema.sql` sur une base existante.
+
 ## Démarrer avec Docker
 
-Prérequis : Docker Desktop avec le moteur Linux et Docker Compose. Depuis la racine :
+Prérequis : Docker Desktop avec le moteur Linux, Docker Compose et une instance Oracle accessible depuis les conteneurs. Depuis la racine, configurez les variables puis démarrez l’application :
 
 ```powershell
+$env:DB_URL = "jdbc:oracle:thin:@//host.docker.internal:1521/FREEPDB1"
+$env:DB_USER = "files_attente"
+$env:DB_PASSWORD = "<mot-de-passe-du-schema>"
+$env:FILES_JWT_SECRET = "<secret-aleatoire-d-au-moins-32-caracteres>"
 docker compose up -d --build
 ```
 
-Le frontend est accessible sur <http://localhost>, le backend sur <http://localhost:8080> et PostgreSQL sur le port `5432`. Le schéma et les comptes de démonstration sont initialisés automatiquement dans une nouvelle base ; le service `migrate` met aussi à niveau les colonnes d'état d'une base déjà créée. Les données persistent dans le volume `pgdata`.
+L’adresse `host.docker.internal` convient à Docker Desktop lorsque Oracle tourne sur la machine hôte ; adaptez `DB_URL` si Oracle est hébergé ailleurs. Pour lancer le backend directement sur la machine plutôt que dans Docker, utilisez généralement `localhost` dans l’URL JDBC.
+
+Le frontend est accessible sur <http://localhost> et le backend sur <http://localhost:8080>. Compose ne crée ni ne modifie la base Oracle : le schéma doit être installé avant le démarrage du backend.
 
 Identifiants locaux de démonstration :
 
 | Rôle | Identifiant | Mot de passe |
 |---|---|---|
-| Administrateur | `admin` | `admin123` |
-| Agent de guichet | `guichet1` | `guichet123` |
+| Administrateur | `admin` | `Demo1234!` |
+| Agent de guichet | `guichet1` | `Demo1234!` |
 
-Pour vérifier l'application après le démarrage :
+Pour vérifier l’application après le démarrage :
 
 ```powershell
 python scripts/smoke_test.py
 ```
 
-Le test crée un ticket, ouvre le guichet 1, appelle le ticket et commence son traitement. Les identifiants et secrets fournis par défaut sont réservés au développement local. Avant tout déploiement, définissez `DB_PASSWORD` et `FILES_JWT_SECRET` avec des valeurs fortes et configurez `CORS_ALLOWED_ORIGINS` et `WEBSOCKET_ALLOWED_ORIGINS` avec les origines exactes du frontend.
+Le test crée un ticket, ouvre le guichet 1, appelle le ticket et commence son traitement. Les identifiants de démonstration sont réservés au développement local. Avant tout déploiement, configurez des secrets forts ainsi que `CORS_ALLOWED_ORIGINS` et `WEBSOCKET_ALLOWED_ORIGINS` avec les origines exactes du frontend.
 
-Pour arrêter les conteneurs sans supprimer les données :
+Pour arrêter les conteneurs :
 
 ```powershell
 docker compose down

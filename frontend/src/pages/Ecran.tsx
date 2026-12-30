@@ -1,3 +1,4 @@
+import { LogoComplet } from '../components/LogoComplet'
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { listerServices } from '../api/citoyen';
@@ -23,6 +24,7 @@ const CLE = 'ecran.appels';
 const MAX = 6;
 const FINAUX: EvenementEcran['type'][] = ['TICKET_TERMINE', 'TICKET_ABSENT', 'TICKET_ANNULE', 'TICKET_REMIS_EN_ATTENTE'];
 
+<LogoComplet className="w-72 mx-auto" />
 function lireAppels(): Appel[] {
   try {
     const v = JSON.parse(localStorage.getItem(CLE) ?? '[]');

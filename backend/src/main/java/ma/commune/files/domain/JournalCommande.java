@@ -29,11 +29,11 @@ public class JournalCommande {
     private Ticket ticket;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "etat_avant", length = 12)
+    @Column(name = "etat_avant", length = 15)
     private CodeEtat etatAvant;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "etat_apres", length = 12)
+    @Column(name = "etat_apres", length = 15)
     private CodeEtat etatApres;
 
     @Column(nullable = false)

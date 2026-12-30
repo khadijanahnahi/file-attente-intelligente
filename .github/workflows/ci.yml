@@ -32,25 +32,13 @@ jobs:
       - run: npm ci --prefix frontend
       - run: npm run build --prefix frontend
 
-  docker-smoke-test:
+  docker-build:
     runs-on: ubuntu-latest
+    env:
+      DB_URL: jdbc:oracle:thin:@//localhost:1521/FREEPDB1
+      DB_USER: files_attente
+      DB_PASSWORD: ci-build-only
     steps:
       - uses: actions/checkout@v4
-      - name: Build and start the application
-        run: docker compose up -d --build
-      - name: Wait for the backend
-        run: |
-          for attempt in $(seq 1 60); do
-            if curl --fail --silent http://localhost:8080/api/services >/dev/null; then
-              echo "Backend is ready"
-              exit 0
-            fi
-            sleep 2
-          done
-          docker compose logs
-          exit 1
-      - name: Test ticket creation, calling and treatment
-        run: python scripts/smoke_test.py
-      - name: Stop containers
-        if: always()
-        run: docker compose down -v
+      - name: Build application images
+        run: docker compose build

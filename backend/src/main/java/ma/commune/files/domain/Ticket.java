@@ -37,7 +37,7 @@ public class Ticket {
     private MotifPriorite motifPriorite;
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false, length = 12)
+    @Column(nullable = false, length = 15)
     private CodeEtat etat = CodeEtat.CREE;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
