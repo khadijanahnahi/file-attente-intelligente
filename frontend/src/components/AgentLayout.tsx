@@ -1,3 +1,4 @@
+import { LogoComplet } from './LogoComplet';
 import { Navigate, Outlet, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { fermerSession } from '../api/session';
@@ -28,16 +29,7 @@ export default function AgentLayout() {
       <header className="sticky top-0 z-30 border-b border-line bg-white/90 backdrop-blur">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-4 gap-y-2 px-4 py-3 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-[#4f63f0] to-majorelle shadow-[inset_0_-3px_0_rgb(0_0_0/0.18)]">
-              <svg viewBox="0 0 32 32" className="size-6" aria-hidden="true">
-                <path d="M5 8h22a1 1 0 0 1 1 1v4.2a3 3 0 0 0 0 5.6V23a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4.2a3 3 0 0 0 0-5.6V9a1 1 0 0 1 1-1z" fill="#fff" />
-                <path d="M15.5 13h8M15.5 16h8M15.5 19h5" stroke="var(--color-majorelle)" strokeWidth="1.8" strokeLinecap="round" />
-              </svg>
-            </span>
-            <span className="hidden leading-tight sm:block">
-              <b className="block font-extrabold">{t('app.nom')}</b>
-              <small className="text-xs font-semibold text-muted">{t('connexion.espaceAgent')}</small>
-            </span>
+            <LogoComplet className="h-14 w-auto sm:h-16" />
           </div>
 
           <div className="flex items-center gap-2 sm:gap-3">

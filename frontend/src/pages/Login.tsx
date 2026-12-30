@@ -7,6 +7,7 @@ import { ouvrirSession } from '../api/session';
 import { ACCUEIL_ROLE } from '../auth/RequireRole';
 import { useSession } from '../auth/useSession';
 import { changerLangue, type Langue } from '../i18n';
+import { LogoComplet } from '../components/LogoComplet';
 import MessageErreur, { useTexteErreur } from '../components/MessageErreur';
 
 export default function Login() {
@@ -68,7 +69,7 @@ export default function Login() {
         </div>
 
         <div className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center py-10">
-          <h1 className="text-center text-[2rem] leading-tight font-extrabold text-white">{t('connexion.titre')}</h1>
+          <LogoComplet className="mx-auto mb-6 w-56 rounded-2xl bg-white p-3" />         <h1 className="text-center text-[2rem] leading-tight font-extrabold text-white">{t('connexion.titre')}</h1>
           <p className="mt-2 text-center text-white/80">{t('connexion.sousTitre')}</p>
 
           <form onSubmit={envoyer} className="mt-8 space-y-5 rounded-3xl border border-line bg-white p-6 shadow-[0_24px_50px_-30px_rgb(14_34_56/0.35)] sm:p-7">
